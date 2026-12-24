@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cregis OpenPlatform SDKs · cregis-kit</title>
+  <meta name="description" content="Cregis Custody OpenPlatform 官方 SDK —— Java / Node.js / WebKit，覆盖 OAuth 授权、财务单元、地址管理、出金归集、审批与回调验签。" />
+  <style>
+    :root {
+      --fg: #e6edf7;
+      --muted: #8b96ab;
+      --bg: #0b101b;
+      --bg2: #0f1420;
+      --card: #141b2b;
+      --card2: #101728;
+      --line: #26304a;
+      --accent: #4f8cff;
+      --accent2: #7dd3fc;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--fg);
+      background: radial-gradient(1200px 620px at 18% -12%, #1c2a49 0%, var(--bg) 55%) fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* ── header ─────────────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 16, 27, .72);
+      border-bottom: 1px solid rgba(38, 48, 74, .7);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.01em; color: var(--fg); }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent), #22d3ee);
+      display: grid; place-items: center;
+      font-size: 13px; font-weight: 800; color: #06101f;
+    }
+    .nav nav { display: flex; gap: 22px; font-size: .92rem; }
+    .nav nav a { color: var(--muted); }
+    .nav nav a:hover { color: var(--fg); text-decoration: none; }
+
+    /* ── hero ───────────────────────────────────────────── */
+    .hero { padding: 88px 0 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .82rem; color: var(--accent2);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 4px 12px; margin-bottom: 20px; background: rgba(20, 27, 43, .6);
+    }
+    .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    h1 { font-size: clamp(2rem, 4.6vw, 3.05rem); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.03em; }
+    h1 span { background: linear-gradient(120deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 1.07rem; max-width: 640px; margin: 0 0 30px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-size: .94rem; font-weight: 550;
+      border: 1px solid var(--line); color: var(--fg); background: var(--card);
+    }
+    .btn:hover { text-decoration: none; border-color: #3a4a70; }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), #2f6fe0); border-color: transparent; color: #fff; }
+    .btn.primary:hover { filter: brightness(1.08); }
+
+    /* ── sections ───────────────────────────────────────── */
+    section { padding: 40px 0; }
+    h2 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -.01em; }
+    .section-sub { color: var(--muted); margin: 0 0 24px; font-size: .95rem; }
+
+    /* ── sdk cards ──────────────────────────────────────── */
+    .sdk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .sdk {
+      background: linear-gradient(180deg, var(--card) 0%, var(--card2) 100%);
+      border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .sdk-head { display: flex; align-items: center; justify-content: space-between; }
+    .sdk-title { font-size: 1.05rem; font-weight: 650; }
+    .tag {
+      font-size: .74rem; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+    }
+    .sdk p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .sdk pre {
+      margin: 0; padding: 10px 12px; background: #0a0f1b;
+      border: 1px solid var(--line); border-radius: 9px;
+      font-size: .82rem; overflow-x: auto; color: #cfe0ff;
+    }
+    .sdk .links { display: flex; gap: 14px; font-size: .86rem; margin-top: auto; }
+
+    /* ── quick start tabs ───────────────────────────────── */
+    .tabs { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .tab-bar { display: flex; gap: 4px; padding: 8px 10px 0; border-bottom: 1px solid var(--line); background: rgba(20, 27, 43, .55); }
+    .tab {
+      background: none; border: 0; color: var(--muted); cursor: pointer;
+      padding: 9px 14px; font-size: .88rem; border-radius: 8px 8px 0 0;
+      border-bottom: 2px solid transparent; font-family: inherit;
+    }
+    .tab:hover { color: var(--fg); }
+    .tab.active { color: var(--fg); border-bottom-color: var(--accent); background: var(--card2); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-panel pre {
+      margin: 0; padding: 20px 22px; font-size: .84rem; line-height: 1.7;
+      overflow-x: auto; color: #d7e3f8;
+    }
+    .k { color: #c3a6ff; } .s { color: #9fe6b8; } .c { color: #6b7a94; } .f { color: #7dd3fc; }
+
+    /* ── capabilities ───────────────────────────────────── */
+    .caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .cap { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .cap h3 { margin: 0 0 4px; font-size: .96rem; }
+    .cap p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    footer {
+      margin-top: 56px; padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted); font-size: .85rem;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    footer .links { display: flex; gap: 18px; }
+
+    @media (max-width: 640px) {
+      .nav nav { display: none; }
+      .hero { padding: 56px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="logo">C</span> cregis-kit</a>
+      <nav>
+        <a href="#sdks">SDK</a>
+        <a href="#quickstart">快速开始</a>
+        <a href="#capabilities">能力</a>
+        <a href="https://github.com/cregis-kit" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="eyebrow"><i></i> Cregis Custody OpenPlatform 官方 SDK</div>
+      <h1>用一份 SDK，<span>接入加密资产托管开放平台</span></h1>
+      <p class="lead">
+        Java、Node.js、WebKit 三端官方 SDK：覆盖 OAuth 授权、财务单元（Treasury Unit）、地址与余额、
+        出金/归集/审批、回调验签，与开放平台网关的签名与错误模型保持完全一致。
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#quickstart">快速开始</a>
+        <a class="btn" href="https://github.com/cregis-kit" target="_blank" rel="noopener">查看 GitHub 组织</a>
+      </div>
+    </div>
+
+    <div class="wrap" id="sdks">
+      <section>
+        <h2>SDK 一览</h2>
+        <p class="section-sub">按接入端选择对应 SDK，三端共享同一套签名规范与接口定义。</p>
+        <div class="sdk-grid">
+          <div class="sdk">
+            <div class="sdk-head">
+              <span class="sdk-title">Java SDK</span>
+              <span class="tag">JDK 21</span>
+            </div>
+            <p>服务端接入：OAuth、财务单元、地址查询、出金归集与回调验签。</p>
+            <pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;com.cregis&lt;/groupId&gt;
+  &lt;artifactId&gt;cregis-sdk-core&lt;/artifactId&gt;
+  &lt;version&gt;1.1.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-kit/openplatform-java" target="_blank" rel="noopener">仓库</a>
+              <a href="https://central.sonatype.com/artifact/com.cregis/cregis-sdk-core" target="_blank" rel="noopener">Maven Central</a>
+              <a href="https://jitpack.io/#cregis-kit/openplatform-java" target="_blank" rel="noopener">JitPack</a>
+            </div>
+          </div>
+
+          <div class="sdk">
+            <div class="sdk-head">
+              <span class="sdk-title">Node.js SDK</span>
+              <span class="tag">Node ≥ 18</span>
+            </div>
+            <p>服务端接入：TypeScript 原生类型，自动 Basic / Resource 签名与回调验签。</p>
+            <pre><code>npm install @cregis-kit/openplatform-node</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-kit/openplatform-node" target="_blank" rel="noopener">仓库</a>
+              <a href="https://www.npmjs.com/package/@cregis-kit/openplatform-node" target="_blank" rel="noopener">npm</a>
+            </div>
+          </div>
+
+          <div class="sdk">
+            <div class="sdk-head">
+              <span class="sdk-title">WebKit SDK</span>
+              <span class="tag">浏览器</span>
+            </div>
+            <p>在第三方应用内嵌 OAuth 授权页，postMessage 回传 authorizeId。</p>
+            <pre><code>npm install @cregis-kit/openplatform-webkit</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-kit/openplatform-webkit" target="_blank" rel="noopener">仓库</a>
+              <a href="https://www.npmjs.com/package/@cregis-kit/openplatform-webkit" target="_blank" rel="noopener">npm</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="quickstart">
+      <section>
+        <h2>快速开始</h2>
+        <p class="section-sub">以下示例使用 SIT 环境网关地址，接入生产环境时替换 <code>baseUrl</code> 即可。</p>
+        <div class="tabs">
+          <div class="tab-bar" role="tablist">
+            <button class="tab active" data-tab="java" role="tab">Java</button>
+            <button class="tab" data-tab="node" role="tab">Node.js</button>
+            <button class="tab" data-tab="web" role="tab">WebKit</button>
+          </div>
+          <div class="tab-panel active" data-panel="java">
+<pre><code><span class="k">SdkConfig</span> config = <span class="k">SdkConfig</span>.builder()
+    .appId(<span class="s">"your-app-id"</span>)
+    .appSecret(<span class="s">"your-app-secret"</span>)
+    .baseUrl(<span class="s">"https://custody-sit.cregis.ae/openplatform"</span>)
+    .build();
+
+<span class="k">CregisClient</span> client = <span class="k">new</span> <span class="k">CregisClient</span>(config);</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="node">
+<pre><code><span class="k">import</span> { <span class="f">CregisSDK</span> } <span class="k">from</span> <span class="s">'@cregis-kit/openplatform-node'</span>;
+
+<span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisSDK</span>({
+  baseUrl: <span class="s">'https://custody-sit.cregis.ae/openplatform'</span>,
+  appId: <span class="s">'your-app-id'</span>,
+  appSecret: <span class="s">'your-app-secret'</span>,
+});
+
+<span class="c">// 1. 获取授权地址，交给前端打开</span>
+<span class="k">const</span> { authorizeUrl } = <span class="k">await</span> sdk.<span class="f">getAuthorizationUrl</span>({
+  state: <span class="s">'random-state-string'</span>,
+  callback: <span class="s">'https://your-app.com/oauth/callback'</span>,
+});
+
+<span class="c">// 2. 授权完成后使用 authorizeId 调用业务接口</span>
+<span class="k">const</span> accounts = <span class="k">await</span> sdk.<span class="f">listUnitAccount</span>(authorizeId, <span class="k">80</span>);</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="web">
+<pre><code><span class="k">import</span> { <span class="f">CregisWebSDK</span> } <span class="k">from</span> <span class="s">'@cregis-kit/openplatform-webkit'</span>;
+
+<span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisWebSDK</span>({
+  appId: <span class="s">'your-app-id'</span>,
+  authUrl: <span class="s">'https://your-custody-host/openplatform/api/v1/oauth/authorize'</span>,
+  container: <span class="s">'#auth-container'</span>,
+  onAuthorizationComplete: ({ authorizeId }) =&gt; {
+    <span class="c">// 将 authorizeId 回传给后端保存</span>
+  },
+});
+
+<span class="c">// 后端调用授权接口拿到 authorizeUrl 后：</span>
+<span class="k">await</span> sdk.<span class="f">openAuthorization</span>(authorizeUrl);</code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="capabilities">
+      <section>
+        <h2>覆盖能力</h2>
+        <p class="section-sub">三端 SDK 对齐同一套网关契约，签名、错误码与分页模型一致。</p>
+        <div class="caps">
+          <div class="cap"><h3>OAuth 授权</h3><p>获取授权地址与授权记录，授权页 / WebKit 回传 authorizeId。</p></div>
+          <div class="cap"><h3>财务单元</h3><p>Treasury Unit 创建与查询、账户与地址、链上余额。</p></div>
+          <div class="cap"><h3>资金操作</h3><p>出金、归集、提交审批与任务查询。</p></div>
+          <div class="cap"><h3>回调验签</h3><p>HMAC-SHA256 回调签名校验，防篡改。</p></div>
+          <div class="cap"><h3>签名一致</h3><p>嵌套对象 / 数组 key 递归排序，与网关校验逻辑一致。</p></div>
+          <div class="cap"><h3>统一错误模型</h3><p>保留网关业务码与 traceId，分页响应统一类型。</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© Cregis · cregis-kit · Cregis Custody OpenPlatform SDKs</span>
+      <div class="links">
+        <a href="https://github.com/cregis-kit" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://central.sonatype.com/artifact/com.cregis/cregis-sdk-core" target="_blank" rel="noopener">Maven Central</a>
+        <a href="https://www.npmjs.com/org/cregis-kit" target="_blank" rel="noopener">npm</a>
+        <a href="https://jitpack.io/#cregis-kit/openplatform-java" target="_blank" rel="noopener">JitPack</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === tab.dataset.tab));
+      });
+    });
+  </script>
+</body>
+</html>
