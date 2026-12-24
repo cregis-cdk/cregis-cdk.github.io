@@ -157,7 +157,7 @@
       <div class="eyebrow"><i></i> Cregis Custody OpenPlatform 官方 SDK</div>
       <h1>用一份 SDK，<span>接入加密资产托管开放平台</span></h1>
       <p class="lead">
-        Java、Node.js、WebKit 三端官方 SDK：覆盖 OAuth 授权、财务单元（Treasury Unit）、地址与余额、
+        Java、Node.js、WebKit、Go、PHP、Rust、Python、Ruby 官方 SDK：覆盖 OAuth 授权、财务单元（Treasury Unit）、地址与余额、
         出金/归集/审批、回调验签，与开放平台网关的签名与错误模型保持完全一致。
       </p>
       <div class="cta">
@@ -169,7 +169,7 @@
     <div class="wrap" id="sdks">
       <section>
         <h2>SDK 一览</h2>
-        <p class="section-sub">按接入端选择对应 SDK，三端共享同一套签名规范与接口定义。</p>
+        <p class="section-sub">按接入端选择对应 SDK，各语言共享同一套签名规范与接口定义。</p>
         <div class="sdk-grid">
           <div class="sdk">
             <div class="sdk-head">
@@ -212,6 +212,61 @@
             <div class="links">
               <a href="https://github.com/cregis-kit/openplatform-webkit" target="_blank" rel="noopener">仓库</a>
               <a href="https://www.npmjs.com/package/@cregis-kit/openplatform-webkit" target="_blank" rel="noopener">npm</a>
+            </div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head">
+              <span class="sdk-title">Go SDK</span>
+              <span class="tag">Go ≥ 1.21</span>
+            </div>
+            <p>标准库实现，context 优先的同步客户端。</p>
+            <pre><code>go get github.com/cregis-kit/openplatform-go</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-kit/openplatform-go" target="_blank" rel="noopener">仓库</a>
+            </div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head">
+              <span class="sdk-title">PHP SDK</span>
+              <span class="tag">PHP ≥ 8.1</span>
+            </div>
+            <p>零依赖（ext-curl），Composer 包。</p>
+            <pre><code>composer require cregis-kit/openplatform-php</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-kit/openplatform-php" target="_blank" rel="noopener">仓库</a>
+            </div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head">
+              <span class="sdk-title">Rust SDK</span>
+              <span class="tag">Rust 2021</span>
+            </div>
+            <p>同步客户端，crate openplatform-sdk。</p>
+            <pre><code>openplatform-sdk = "0.1.0"</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-kit/openplatform-rust" target="_blank" rel="noopener">仓库</a>
+            </div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head">
+              <span class="sdk-title">Python SDK</span>
+              <span class="tag">Python ≥ 3.9</span>
+            </div>
+            <p>零依赖（标准库 urllib），pip 安装。</p>
+            <pre><code>pip install cregis-kit-openplatform</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-kit/openplatform-python" target="_blank" rel="noopener">仓库</a>
+            </div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head">
+              <span class="sdk-title">Ruby SDK</span>
+              <span class="tag">Ruby ≥ 2.6</span>
+            </div>
+            <p>零运行时依赖，Gem 安装。</p>
+            <pre><code>gem install cregis-kit-openplatform</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-kit/openplatform-ruby" target="_blank" rel="noopener">仓库</a>
             </div>
           </div>
         </div>
