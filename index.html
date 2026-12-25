@@ -224,7 +224,7 @@
           </div>
           <div class="sdk">
             <div class="sdk-head"><span class="sdk-title">WebKit SDK</span><span class="tag">浏览器</span></div>
-            <p>在第三方应用内嵌 OAuth 授权页，postMessage 回传 authorizeId。</p>
+            <p>在第三方应用内嵌 OAuth 授权页，postMessage 回传 authorizationId。</p>
             <pre><code>npm install @cregis-cdk/openplatform-webkit</code></pre>
             <div class="links">
               <a href="https://github.com/cregis-cdk/openplatform-webkit" target="_blank" rel="noopener">仓库</a>
@@ -321,8 +321,8 @@ AuthorizationResponse auth = client.oauth().getAuthorizationUrl(
   appId: <span class="s">'your-app-id'</span>,
   authUrl: <span class="s">'https://your-custody-host/openplatform/api/v1/oauth/authorize'</span>,
   container: <span class="s">'#auth-container'</span>,
-  onAuthorizationComplete: ({ authorizeId }) =&gt; {
-    <span class="c">// 将 authorizeId 回传给后端保存为 authorizationId</span>
+  onAuthorizationComplete: ({ authorizationId }) =&gt; {
+    <span class="c">// 将 authorizationId 回传给后端保存</span>
   },
 });
 
@@ -415,7 +415,7 @@ auth = client.<span class="f">get_authorization_url</span>(state: <span class="s
         <h2>覆盖能力</h2>
         <p class="section-sub">各语言 SDK 对齐同一套网关契约，签名、错误码与分页模型一致。</p>
         <div class="caps">
-          <div class="cap"><h3>OAuth 授权</h3><p>获取授权地址与授权记录，授权页 / WebKit 回传 authorizeId。</p></div>
+          <div class="cap"><h3>OAuth 授权</h3><p>获取授权地址与授权记录，授权页 / WebKit 回传 authorizationId。</p></div>
           <div class="cap"><h3>财务单元</h3><p>Treasury Unit 创建与查询、账户与地址、链上余额。</p></div>
           <div class="cap"><h3>资金操作</h3><p>出金、归集、提交审批与任务查询。</p></div>
           <div class="cap"><h3>商户与企业用户</h3><p>注册企业、添加用户、初始化/更新 Board，支持把客户企业金库托管到已开通的 DEDICATED 企业 TEE 环境。</p></div>
@@ -447,7 +447,7 @@ auth = client.<span class="f">get_authorization_url</span>(state: <span class="s
         <h2>常见问题</h2>
         <p class="section-sub">一些开发者常问的问题，希望能帮你少走一点弯路。</p>
         <details class="faq"><summary>我应该选择哪个 SDK？</summary><p>服务端按你现有技术栈选择对应的语言 SDK 即可：Java / Node.js / Go / PHP / Rust / Python / Ruby；如果需要在网页中嵌入授权页，再配合使用 WebKit SDK。所有 SDK 接口与签名行为保持一致。</p></details>
-        <details class="faq"><summary>authorizeId / authorizationId 是什么？</summary><p>用户在授权页确认后，Custody 会通过网关 <code>/api/thirdparty/oauth/verify</code> 写入授权记录并返回 <code>authorizeId</code>；后续业务接口的 <code>authorizationId</code> 就是它。授权记录由 Custody 与其后台流程创建，开发者不需要（也不能）自己调用 <code>oauth/verify</code>。</p></details>
+        <details class="faq"><summary>authorizationId 是什么？</summary><p>用户在授权页确认后，Custody 会通过网关 <code>/api/thirdparty/oauth/verify</code> 写入授权记录并生成授权记录 ID；授权页 / WebKit SDK 统一以 <code>authorizationId</code> 返回给前端（内部接口 oauth/verify 响应字段原始名为 authorizeId，各 SDK 已统一为 <code>authorizationId</code>）。后续所有业务接口的 <code>authorizationId</code> 就是它。授权记录由 Custody 与其后台流程创建，开发者不需要（也不能）自己调用 <code>oauth/verify</code>。</p></details>
         <details class="faq"><summary>接口返回 40310 怎么办？</summary><p>表示当前授权记录的 permissions 未覆盖该接口所需的 Scope（例如出金需要 <code>payout:create</code>）。请引导用户在授权页勾选对应权限或重新授权，而不是绕过检查。</p></details>
         <details class="faq"><summary>如何把客户企业金库托管到 DEDICATED 企业 TEE 环境？</summary><p>在注册企业接口给 <code>registerMerchant</code> 传入该企业对应的 <code>authorizationId</code> 即可：SDK 会使用 Resource 签名并携带 <code>basic.authorizationId</code>，网关据此解析 <code>belongToResourceKey</code>。无需也不能自行传环境参数（<code>envMode</code> / <code>hostEcode</code> 会被网关剥离）。</p></details>
         <details class="faq"><summary>回调怎么验签才安心？</summary><p>各 SDK 都提供回调验签方法（如 Node 的 <code>onCallback</code>、Java 的 <code>onCallback</code>、PHP 的 <code>CallbackService</code> 等），请直接使用并保持原始请求体不变；不要只在客户端或前端校验。</p></details>
