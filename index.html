@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cregis OpenPlatform SDKs · cregis-cdk</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <meta name="description" content="Cregis Custody OpenPlatform 官方 SDK —— Java / Node.js / WebKit，覆盖 OAuth 授权、财务单元、地址管理、出金归集、审批与回调验签。" />
   <style>
     :root {
@@ -43,12 +44,7 @@
     .nav { display: flex; align-items: center; justify-content: space-between; height: 58px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.01em; color: var(--fg); }
     .brand:hover { text-decoration: none; }
-    .brand .logo {
-      width: 26px; height: 26px; border-radius: 7px;
-      background: linear-gradient(135deg, var(--accent), #22d3ee);
-      display: grid; place-items: center;
-      font-size: 13px; font-weight: 800; color: #06101f;
-    }
+    .brand .logo { height: 30px; width: auto; display: block; }
     .nav nav { display: flex; gap: 22px; font-size: .92rem; }
     .nav nav a { color: var(--muted); }
     .nav nav a:hover { color: var(--fg); text-decoration: none; }
@@ -142,7 +138,7 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top"><span class="logo">C</span> cregis-cdk</a>
+      <a class="brand" href="#top"><img class="logo" src="assets/logo-horizontal-white.svg" alt="Cregis CDK" /></a>
       <nav>
         <a href="#sdks">SDK</a>
         <a href="#quickstart">快速开始</a>
