@@ -403,7 +403,7 @@ auth = client.<span class="f">get_authorization_url</span>(state: <span class="s
             <div class="sec"><h3>最小权限的授权范围</h3><p>授权页按标准 Scope 勾选，网关逐接口校验权限（40310 表示授权范围不足），不多给、不越权。</p></div>
             <div class="sec"><h3>回调验签</h3><p>回调事件内置 HMAC-SHA256 签名校验与时间窗检查，SDK 提供开箱即用的验签方法，帮助拦截伪造与篡改。</p></div>
             <div class="sec"><h3>密钥只留在服务端</h3><p><code>appSecret</code> 只应保存在你的服务端；SDK 日志与错误信息默认不打印敏感字段，浏览器端使用 WebKit 授权页，无需接触密钥。</p></div>
-            <div class="sec"><h3>环境隔离</h3><p>SIT 沙箱与生产网关分离，建议先在 SIT（custody-sit）完成联调，确认无误后再切换生产地址。</p></div>
+            <div class="sec"><h3>环境隔离</h3><p>SIT 沙箱、Keyfort 沙箱与 Keyfort 生产环境相互隔离，建议先在 SIT 沙箱联调，再到 Keyfort 沙箱验收，确认无误后上线。</p></div>
             <div class="sec"><h3>可追踪的错误</h3><p>统一错误模型保留网关业务码与 <code>traceId</code>，排查问题时可凭 traceId 快速定位，沟通更省心。</p></div>
           </div>
         </div>
@@ -430,12 +430,13 @@ auth = client.<span class="f">get_authorization_url</span>(state: <span class="s
     <div class="wrap" id="env">
       <section>
         <h2>环境地址</h2>
-        <p class="section-sub">先用 SIT 环境联调，确认稳定后再切换生产；<code>baseUrl</code> 不要带尾斜杠。</p>
+        <p class="section-sub">先用 SIT 沙箱联调，再到 Keyfort 沙箱验收，最后切换 Keyfort 生产；<code>baseUrl</code> 不要带尾斜杠。</p>
         <table class="env">
           <thead><tr><th>环境</th><th>baseUrl</th><th>说明</th></tr></thead>
           <tbody>
-            <tr><td>SIT 沙箱</td><td><code>https://custody-sit.cregis.ae/openplatform</code></td><td>开发与联调首选，不涉及真实资产</td></tr>
-            <tr><td>生产</td><td><code>https://custody.cregis.ae/openplatform</code></td><td>正式业务环境，请先完成安全配置与 IP 白名单</td></tr>
+            <tr><td>SIT 沙箱</td><td><code>https://custody-sit.cregis.ae/openplatform</code></td><td>日常开发与联调首选，不涉及真实资产</td></tr>
+            <tr><td>Keyfort 沙箱</td><td><code>https://custody.cregis.ae/openplatform</code></td><td>预发布 / 验收验证环境</td></tr>
+            <tr><td>Keyfort 生产</td><td><code>https://keyfort.cregis.com/openplatform</code></td><td>正式业务环境，请先完成安全配置与 IP 白名单</td></tr>
           </tbody>
         </table>
       </section>
