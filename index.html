@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cregis OpenPlatform SDKs · cregis-kit</title>
+  <title>Cregis OpenPlatform SDKs · cregis-cdk</title>
   <meta name="description" content="Cregis Custody OpenPlatform 官方 SDK —— Java / Node.js / WebKit，覆盖 OAuth 授权、财务单元、地址管理、出金归集、审批与回调验签。" />
   <style>
     :root {
@@ -142,12 +142,12 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top"><span class="logo">C</span> cregis-kit</a>
+      <a class="brand" href="#top"><span class="logo">C</span> cregis-cdk</a>
       <nav>
         <a href="#sdks">SDK</a>
         <a href="#quickstart">快速开始</a>
         <a href="#capabilities">能力</a>
-        <a href="https://github.com/cregis-kit" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/cregis-cdk" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
@@ -162,7 +162,7 @@
       </p>
       <div class="cta">
         <a class="btn primary" href="#quickstart">快速开始</a>
-        <a class="btn" href="https://github.com/cregis-kit" target="_blank" rel="noopener">查看 GitHub 组织</a>
+        <a class="btn" href="https://github.com/cregis-cdk" target="_blank" rel="noopener">查看 GitHub 组织</a>
       </div>
     </div>
 
@@ -178,14 +178,14 @@
             </div>
             <p>服务端接入：OAuth、财务单元、地址查询、出金归集与回调验签。</p>
             <pre><code>&lt;dependency&gt;
-  &lt;groupId&gt;io.github.cregis-kit&lt;/groupId&gt;
+  &lt;groupId&gt;io.github.cregis-cdk&lt;/groupId&gt;
   &lt;artifactId&gt;openplatform-sdk&lt;/artifactId&gt;
   &lt;version&gt;1.2.9&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
             <div class="links">
-              <a href="https://github.com/cregis-kit/openplatform-java" target="_blank" rel="noopener">仓库</a>
-              <a href="https://central.sonatype.com/artifact/io.github.cregis-kit/openplatform-sdk" target="_blank" rel="noopener">Maven Central</a>
-              <a href="https://jitpack.io/#cregis-kit/openplatform-java" target="_blank" rel="noopener">JitPack</a>
+              <a href="https://github.com/cregis-cdk/openplatform-java" target="_blank" rel="noopener">仓库</a>
+              <a href="https://central.sonatype.com/artifact/io.github.cregis-cdk/openplatform-sdk" target="_blank" rel="noopener">Maven Central</a>
+              <a href="https://jitpack.io/#cregis-cdk/openplatform-java" target="_blank" rel="noopener">JitPack</a>
             </div>
           </div>
 
@@ -195,10 +195,10 @@
               <span class="tag">Node ≥ 18</span>
             </div>
             <p>服务端接入：TypeScript 原生类型，自动 Basic / Resource 签名与回调验签。</p>
-            <pre><code>npm install @cregis-kit/openplatform-node</code></pre>
+            <pre><code>npm install @cregis-cdk/openplatform-node</code></pre>
             <div class="links">
-              <a href="https://github.com/cregis-kit/openplatform-node" target="_blank" rel="noopener">仓库</a>
-              <a href="https://www.npmjs.com/package/@cregis-kit/openplatform-node" target="_blank" rel="noopener">npm</a>
+              <a href="https://github.com/cregis-cdk/openplatform-node" target="_blank" rel="noopener">仓库</a>
+              <a href="https://www.npmjs.com/package/@cregis-cdk/openplatform-node" target="_blank" rel="noopener">npm</a>
             </div>
           </div>
 
@@ -208,10 +208,10 @@
               <span class="tag">浏览器</span>
             </div>
             <p>在第三方应用内嵌 OAuth 授权页，postMessage 回传 authorizeId。</p>
-            <pre><code>npm install @cregis-kit/openplatform-webkit</code></pre>
+            <pre><code>npm install @cregis-cdk/openplatform-webkit</code></pre>
             <div class="links">
-              <a href="https://github.com/cregis-kit/openplatform-webkit" target="_blank" rel="noopener">仓库</a>
-              <a href="https://www.npmjs.com/package/@cregis-kit/openplatform-webkit" target="_blank" rel="noopener">npm</a>
+              <a href="https://github.com/cregis-cdk/openplatform-webkit" target="_blank" rel="noopener">仓库</a>
+              <a href="https://www.npmjs.com/package/@cregis-cdk/openplatform-webkit" target="_blank" rel="noopener">npm</a>
             </div>
           </div>
           <div class="sdk">
@@ -220,9 +220,9 @@
               <span class="tag">Go ≥ 1.21</span>
             </div>
             <p>标准库实现，context 优先的同步客户端。</p>
-            <pre><code>go get github.com/cregis-kit/openplatform-go</code></pre>
+            <pre><code>go get github.com/cregis-cdk/openplatform-go</code></pre>
             <div class="links">
-              <a href="https://github.com/cregis-kit/openplatform-go" target="_blank" rel="noopener">仓库</a>
+              <a href="https://github.com/cregis-cdk/openplatform-go" target="_blank" rel="noopener">仓库</a>
             </div>
           </div>
           <div class="sdk">
@@ -231,9 +231,9 @@
               <span class="tag">PHP ≥ 8.1</span>
             </div>
             <p>零依赖（ext-curl），Composer 包。</p>
-            <pre><code>composer require cregis-kit/openplatform-php</code></pre>
+            <pre><code>composer require cregis-cdk/openplatform-php</code></pre>
             <div class="links">
-              <a href="https://github.com/cregis-kit/openplatform-php" target="_blank" rel="noopener">仓库</a>
+              <a href="https://github.com/cregis-cdk/openplatform-php" target="_blank" rel="noopener">仓库</a>
             </div>
           </div>
           <div class="sdk">
@@ -244,7 +244,7 @@
             <p>同步客户端，crate openplatform-sdk。</p>
             <pre><code>openplatform-sdk = "0.1.0"</code></pre>
             <div class="links">
-              <a href="https://github.com/cregis-kit/openplatform-rust" target="_blank" rel="noopener">仓库</a>
+              <a href="https://github.com/cregis-cdk/openplatform-rust" target="_blank" rel="noopener">仓库</a>
             </div>
           </div>
           <div class="sdk">
@@ -253,9 +253,9 @@
               <span class="tag">Python ≥ 3.9</span>
             </div>
             <p>零依赖（标准库 urllib），pip 安装。</p>
-            <pre><code>pip install cregis-kit-openplatform</code></pre>
+            <pre><code>pip install cregis-cdk-openplatform</code></pre>
             <div class="links">
-              <a href="https://github.com/cregis-kit/openplatform-python" target="_blank" rel="noopener">仓库</a>
+              <a href="https://github.com/cregis-cdk/openplatform-python" target="_blank" rel="noopener">仓库</a>
             </div>
           </div>
           <div class="sdk">
@@ -264,9 +264,9 @@
               <span class="tag">Ruby ≥ 2.6</span>
             </div>
             <p>零运行时依赖，Gem 安装。</p>
-            <pre><code>gem install cregis-kit-openplatform</code></pre>
+            <pre><code>gem install cregis-cdk-openplatform</code></pre>
             <div class="links">
-              <a href="https://github.com/cregis-kit/openplatform-ruby" target="_blank" rel="noopener">仓库</a>
+              <a href="https://github.com/cregis-cdk/openplatform-ruby" target="_blank" rel="noopener">仓库</a>
             </div>
           </div>
         </div>
@@ -293,7 +293,7 @@
 <span class="k">CregisClient</span> client = <span class="k">new</span> <span class="k">CregisClient</span>(config);</code></pre>
           </div>
           <div class="tab-panel" data-panel="node">
-<pre><code><span class="k">import</span> { <span class="f">CregisSDK</span> } <span class="k">from</span> <span class="s">'@cregis-kit/openplatform-node'</span>;
+<pre><code><span class="k">import</span> { <span class="f">CregisSDK</span> } <span class="k">from</span> <span class="s">'@cregis-cdk/openplatform-node'</span>;
 
 <span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisSDK</span>({
   baseUrl: <span class="s">'https://custody-sit.cregis.ae/openplatform'</span>,
@@ -311,7 +311,7 @@
 <span class="k">const</span> accounts = <span class="k">await</span> sdk.<span class="f">listUnitAccount</span>(authorizeId, <span class="k">80</span>);</code></pre>
           </div>
           <div class="tab-panel" data-panel="web">
-<pre><code><span class="k">import</span> { <span class="f">CregisWebSDK</span> } <span class="k">from</span> <span class="s">'@cregis-kit/openplatform-webkit'</span>;
+<pre><code><span class="k">import</span> { <span class="f">CregisWebSDK</span> } <span class="k">from</span> <span class="s">'@cregis-cdk/openplatform-webkit'</span>;
 
 <span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisWebSDK</span>({
   appId: <span class="s">'your-app-id'</span>,
@@ -347,12 +347,12 @@
 
   <div class="wrap">
     <footer>
-      <span>© Cregis · cregis-kit · Cregis Custody OpenPlatform SDKs</span>
+      <span>© Cregis · cregis-cdk · Cregis Custody OpenPlatform SDKs</span>
       <div class="links">
-        <a href="https://github.com/cregis-kit" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://central.sonatype.com/artifact/io.github.cregis-kit/openplatform-sdk" target="_blank" rel="noopener">Maven Central</a>
-        <a href="https://www.npmjs.com/org/cregis-kit" target="_blank" rel="noopener">npm</a>
-        <a href="https://jitpack.io/#cregis-kit/openplatform-java" target="_blank" rel="noopener">JitPack</a>
+        <a href="https://github.com/cregis-cdk" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://central.sonatype.com/artifact/io.github.cregis-cdk/openplatform-sdk" target="_blank" rel="noopener">Maven Central</a>
+        <a href="https://www.npmjs.com/org/cregis-cdk" target="_blank" rel="noopener">npm</a>
+        <a href="https://jitpack.io/#cregis-cdk/openplatform-java" target="_blank" rel="noopener">JitPack</a>
       </div>
     </footer>
   </div>
