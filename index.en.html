@@ -122,9 +122,9 @@
       <section>
         <h2>Integration guide for three business scenarios</h2>
         <p class="section-sub">Pick the scenario that matches your enterprise identity and customer relationship in Custody; all three share the same SDKs, signing spec and callback verification.</p>
-        <div class="sdk-grid">
-          <div class="sdk">
-            <div class="sdk-head"><span class="sdk-title">Scenario 一 · Target enterprise authorizes your app</span></div>
+        <div class="scenario-grid">
+          <div class="scenario">
+            <h3>Scenario 一 · Target enterprise authorizes your app</h3>
             <p>When the target enterprise already has a Custody enterprise identity and authorizes your app to act on its behalf.</p>
             <ol>
               <li>Create an app and keep <code>appId</code> / <code>appSecret</code> on your server.</li>
@@ -133,8 +133,8 @@
               <li>The vault environment is decided by the target enterprise; verify callbacks with the SDK built-in HMAC-SHA256 helper.</li>
             </ol>
           </div>
-          <div class="sdk">
-            <div class="sdk-head"><span class="sdk-title">Scenario 二 · Your own enterprise creates treasury units for customers</span></div>
+          <div class="scenario">
+            <h3>Scenario 二 · Your own enterprise creates treasury units for customers</h3>
             <p>When your enterprise has a Custody account and provides vault capabilities to customers who do not need a Custody enterprise identity.</p>
             <ol>
               <li>Your enterprise creates an app and keeps <code>appId</code> / <code>appSecret</code>.</li>
@@ -143,8 +143,8 @@
               <li>The vault environment is decided by your enterprise; payouts, pooling, approvals and callback verification follow the standard flow.</li>
             </ol>
           </div>
-          <div class="sdk">
-            <div class="sdk-head"><span class="sdk-title">Scenario 三 · Your own enterprise onboards customer enterprises</span></div>
+          <div class="scenario">
+            <h3>Scenario 三 · Your own enterprise onboards customer enterprises</h3>
             <p>When your enterprise has a Custody account and the platform should create the customer enterprise, vault and project on its behalf.</p>
             <ol>
               <li>The host enterprise (your own) creates an app and completes authorization to obtain an <code>authorizationId</code>.</li>
@@ -154,7 +154,13 @@
             </ol>
           </div>
         </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="tee">
+      <section>
         <h2>Vault runtime environment (TEE)</h2>
+        <p class="section-sub">The vault runtime environment depends on how the enterprise is created and who authorizes it.</p>
         <table class="env">
           <thead><tr><th>Environment</th><th>Created via</th><th>Notes</th></tr></thead>
           <tbody>
@@ -163,6 +169,11 @@
             <tr><td>SHARED · private security domain</td><td>Third-party API <code>merchant/register</code></td><td>When the service provider (developer) has registered a DEDICATED enterprise, the enterprises it hosts for merchants share that dedicated TEE</td></tr>
           </tbody>
         </table>
+      </section>
+    </div>
+
+    <div class="wrap" id="code">
+      <section>
         <h2>Quick-start code samples</h2>
         <p class="section-sub">Authorization and call samples for every SDK language; see each SDK repository README for the full API reference.</p>
         <div class="tabs">

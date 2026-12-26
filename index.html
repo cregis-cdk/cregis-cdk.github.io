@@ -122,9 +122,9 @@
       <section>
         <h2>三种业务场景接入说明</h2>
         <p class="section-sub">根据你在 Custody 侧的企业身份与客户关系选择对应场景；三种场景使用同一套 SDK、签名规范与回调验签。</p>
-        <div class="sdk-grid">
-          <div class="sdk">
-            <div class="sdk-head"><span class="sdk-title">场景 一 · 目标企业授权开发者代操作</span></div>
+        <div class="scenario-grid">
+          <div class="scenario">
+            <h3>场景 一 · 目标企业授权开发者代操作</h3>
             <p>适用于目标企业已在 Custody 有企业身份，由目标企业授权你的应用代其操作金库。</p>
             <ol>
               <li>创建应用并保存 <code>appId</code> / <code>appSecret</code>（仅在服务端使用）。</li>
@@ -133,8 +133,8 @@
               <li>金库运行环境由目标企业决定；回调使用 SDK 内置 HMAC-SHA256 验签。</li>
             </ol>
           </div>
-          <div class="sdk">
-            <div class="sdk-head"><span class="sdk-title">场景 二 · 开发者自有企业，创建财务单元供目标客户使用</span></div>
+          <div class="scenario">
+            <h3>场景 二 · 开发者自有企业，创建财务单元供目标客户使用</h3>
             <p>适用于你的企业已在 Custody 开户，为目标客户提供金库能力，而客户无需在 Custody 有企业身份。</p>
             <ol>
               <li>开发者企业创建应用并保存 <code>appId</code> / <code>appSecret</code>。</li>
@@ -143,8 +143,8 @@
               <li>金库运行环境由开发者企业决定；出金、归集、审批与回调验签按标准流程使用。</li>
             </ol>
           </div>
-          <div class="sdk">
-            <div class="sdk-head"><span class="sdk-title">场景 三 · 开发者自有企业，代目标客户创建企业</span></div>
+          <div class="scenario">
+            <h3>场景 三 · 开发者自有企业，代目标客户创建企业</h3>
             <p>适用于你的企业已在 Custody 开户，需要由平台代目标客户创建其名下企业、金库与项目。</p>
             <ol>
               <li>宿主企业（开发者自己的企业）创建应用并完成授权，获取 <code>authorizationId</code>。</li>
@@ -154,7 +154,13 @@
             </ol>
           </div>
         </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="tee">
+      <section>
         <h2>金库运行环境（TEE）</h2>
+        <p class="section-sub">金库运行环境由创建方式与授权主体决定。</p>
         <table class="env">
           <thead><tr><th>环境类型</th><th>创建方式</th><th>说明</th></tr></thead>
           <tbody>
@@ -163,6 +169,11 @@
             <tr><td>SHARED · 私有安全域</td><td>三方平台接口 <code>merchant/register</code> 创建</td><td>业务服务商（开发者）注册了 DEDICATED 企业时，为其商户代建的企业共享该独立 TEE</td></tr>
           </tbody>
         </table>
+      </section>
+    </div>
+
+    <div class="wrap" id="code">
+      <section>
         <h2>快速开始代码示例</h2>
         <p class="section-sub">各语言 SDK 的授权与调用示例；完整 API Reference 见各 SDK 仓库的 README。</p>
         <div class="tabs">
