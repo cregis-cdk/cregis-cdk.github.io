@@ -6,157 +6,9 @@
   <title>Cregis Custody Dev Kit · Cregis Custody 官方开发工具组织</title>
   <meta name="description" content="Cregis Custody Dev Kit —— Cregis Custody（银行级加密资产托管）官方开发工具组织，提供 Java / Node.js / WebKit / Go / PHP / Rust / Python / Ruby 官方 SDK。自动签名、回调验签、标准 Scope 权限，让接入托管更简单、更安心。" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <style>
-    :root {
-      --fg: #e6edf7;
-      --muted: #8b96ab;
-      --bg: #0b101b;
-      --card: #141b2b;
-      --card2: #101728;
-      --line: #26304a;
-      --accent: #4f8cff;
-      --accent2: #7dd3fc;
-      --ok: #34d399;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: var(--fg);
-      background: radial-gradient(1200px 620px at 18% -12%, #1c2a49 0%, var(--bg) 55%) fixed;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-
-    header {
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: blur(10px);
-      background: rgba(11, 16, 27, .78);
-      border-bottom: 1px solid rgba(38, 48, 74, .7);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--fg); }
-    .brand:hover { text-decoration: none; }
-    .brand .logo { height: 44px; width: auto; display: block; }
-    .nav nav { display: flex; gap: 20px; font-size: .92rem; }
-    .nav nav a { color: var(--muted); }
-    .nav nav a:hover { color: var(--fg); text-decoration: none; }
-
-    .hero { padding: 84px 0 48px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: .82rem; color: var(--accent2);
-      border: 1px solid var(--line); border-radius: 999px;
-      padding: 4px 12px; margin-bottom: 20px; background: rgba(20, 27, 43, .6);
-    }
-    .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
-    h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.18; margin: 0 0 16px; letter-spacing: -.03em; }
-    h1 span { background: linear-gradient(120deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { color: var(--muted); font-size: 1.06rem; max-width: 700px; margin: 0 0 28px; }
-    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: 10px; font-size: .94rem; font-weight: 550;
-      border: 1px solid var(--line); color: var(--fg); background: var(--card);
-    }
-    .btn:hover { text-decoration: none; border-color: #3a4a70; }
-    .btn.primary { background: linear-gradient(135deg, var(--accent), #2f6fe0); border-color: transparent; color: #fff; }
-    .btn.primary:hover { filter: brightness(1.08); }
-
-    .trust-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px; margin-top: 32px;
-    }
-    .trust-strip div {
-      border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
-      background: rgba(20, 27, 43, .55); font-size: .9rem; color: var(--muted);
-    }
-    .trust-strip strong { color: var(--fg); display: block; font-size: .95rem; }
-
-    section { padding: 38px 0; }
-    h2 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -.01em; }
-    .section-sub { color: var(--muted); margin: 0 0 24px; font-size: .95rem; }
-
-    .sdk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .sdk {
-      background: linear-gradient(180deg, var(--card) 0%, var(--card2) 100%);
-      border: 1px solid var(--line); border-radius: 14px;
-      padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .sdk-head { display: flex; align-items: center; justify-content: space-between; }
-    .sdk-title { font-size: 1.02rem; font-weight: 650; }
-    .tag { font-size: .74rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
-    .sdk p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .sdk pre {
-      margin: 0; padding: 10px 12px; background: #0a0f1b;
-      border: 1px solid var(--line); border-radius: 9px;
-      font-size: .8rem; overflow-x: auto; color: #cfe0ff;
-    }
-    .sdk .links { display: flex; gap: 14px; font-size: .85rem; margin-top: auto; }
-
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-    .step .num {
-      width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
-      background: rgba(79, 140, 255, .18); color: var(--accent2); font-weight: 700; font-size: .82rem; margin-bottom: 8px;
-    }
-    .step h3 { margin: 0 0 4px; font-size: .98rem; }
-    .step p { margin: 0; color: var(--muted); font-size: .9rem; }
-
-    .tabs { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-    .tab-bar { display: flex; gap: 4px; padding: 8px 10px 0; border-bottom: 1px solid var(--line); background: rgba(20, 27, 43, .55); overflow-x: auto; }
-    .tab {
-      background: none; border: 0; color: var(--muted); cursor: pointer;
-      padding: 9px 13px; font-size: .86rem; border-radius: 8px 8px 0 0;
-      border-bottom: 2px solid transparent; white-space: nowrap; font-family: inherit;
-    }
-    .tab:hover { color: var(--fg); }
-    .tab.active { color: var(--fg); border-bottom-color: var(--accent); background: var(--card2); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .tab-panel pre { margin: 0; padding: 18px 22px; font-size: .83rem; line-height: 1.65; overflow-x: auto; color: #d7e3f8; }
-    .k { color: #c3a6ff; } .s { color: #9fe6b8; } .c { color: #6b7a94; } .f { color: #7dd3fc; }
-
-    .caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .cap { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-    .cap h3 { margin: 0 0 4px; font-size: .96rem; }
-    .cap p { margin: 0; color: var(--muted); font-size: .88rem; }
-
-    .security { background: linear-gradient(180deg, rgba(20, 27, 43, .75), rgba(16, 23, 40, .55)); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; }
-    .sec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
-    .sec {
-      background: rgba(11, 16, 27, .55); border: 1px solid rgba(38, 48, 74, .8); border-radius: 12px; padding: 16px 18px;
-    }
-    .sec h3 { margin: 0 0 4px; font-size: .95rem; color: var(--accent2); }
-    .sec p { margin: 0; color: var(--muted); font-size: .88rem; }
-
-    table.env { width: 100%; border-collapse: collapse; font-size: .9rem; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    table.env th, table.env td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-    table.env th { color: var(--muted); font-weight: 600; background: rgba(20, 27, 43, .6); }
-    table.env tr:last-child td { border-bottom: 0; }
-
-    details.faq { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
-    details.faq summary { cursor: pointer; font-weight: 600; font-size: .95rem; }
-    details.faq p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
-
-    footer {
-      margin-top: 56px; padding: 28px 0 44px;
-      border-top: 1px solid var(--line);
-      color: var(--muted); font-size: .85rem;
-      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    }
-    footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
-
-    @media (max-width: 700px) {
-      .nav nav { display: none; }
-      .hero { padding: 56px 0 36px; }
-    }
-  </style>
+  <link rel="alternate" hreflang="zh-CN" href="index.html" />
+  <link rel="alternate" hreflang="en" href="index.en.html" />
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
   <header>
@@ -165,10 +17,12 @@
       <nav>
         <a href="#sdks">SDK</a>
         <a href="#quickstart">快速开始</a>
+        <a href="#access-modes">接入模式</a>
         <a href="#security">安全</a>
         <a href="#capabilities">能力</a>
         <a href="#faq">常见问题</a>
         <a href="https://github.com/cregis-cdk" target="_blank" rel="noopener">GitHub</a>
+        <a href="index.en.html" class="lang-switch" lang="en">English</a>
       </nav>
     </div>
   </header>
@@ -179,7 +33,7 @@
       <h1>欢迎使用 Cregis Custody Dev Kit，<span>让托管接入更简单、更安心</span></h1>
       <p class="lead">
         这里是 Cregis Custody（银行级加密资产托管）官方 SDK 之家：Java、Node.js、WebKit、Go、PHP、Rust、Python、Ruby 八种语言，
-        同一套签名规范、同一套错误模型、同步更新的中文文档。从申请授权到出金归集，我们希望每一步都清晰、可控、有据可查。
+        同一套签名规范、同一套错误模型、同步更新的中英文文档。从申请授权到出金归集，我们希望每一步都清晰、可控、有据可查。
       </p>
       <div class="cta">
         <a class="btn primary" href="#quickstart">快速开始</a>
@@ -393,6 +247,27 @@ auth = client.<span class="f">get_authorization_url</span>(state: <span class="s
       </section>
     </div>
 
+
+    <div class="wrap" id="access-modes">
+      <section>
+        <h2>三种接入模式与金库环境</h2>
+        <p class="section-sub">先确认接入模式，再决定用哪个企业身份发起授权。金库运行环境（TEE）随创建方式与授权主体确定。</p>
+        <div class="caps">
+          <div class="cap"><h3>模式 1 · 目标企业授权开发者代操作</h3><p>开发者无 Custody 企业身份；目标企业完成授权页授权，开发者用 <code>authorizationId</code> 代目标企业创建财务单元、发起出金等。金库环境由<strong>目标企业</strong>决定。</p></div>
+          <div class="cap"><h3>模式 2 · 自有企业建财务单元</h3><p>开发者有 Custody 企业身份并授权自己的应用，再创建财务单元直接给目标客户使用。金库环境由<strong>开发者企业</strong>决定（DEDICATED 企业使用独立 TEE）。</p></div>
+          <div class="cap"><h3>模式 3 · 代目标客户创建企业</h3><p>宿主企业（开发者自己的企业）先完成授权，再调用 <code>merchant/register</code> 代建客户企业、金库与项目；代建企业为 <code>SHARED</code> 共享 TEE 类型，共享范围由<strong>宿主企业授权</strong>决定。</p></div>
+        </div>
+        <div class="security">
+          <div class="sec-grid">
+            <div class="sec"><h3>DEDICATED 独立 TEE</h3><p>通过 Custody 平台直接创建的企业是 DEDICATED 企业，拥有独立 TEE 环境。</p></div>
+            <div class="sec"><h3>SHARED 公共安全域</h3><p>通过三方平台接口（<code>merchant/register</code>）创建的企业都是 SHARED 共享 TEE 类型；没有独立的 DEDICATED 企业提供 TEE 环境时，共享平台公共 TEE 安全环境。</p></div>
+            <div class="sec"><h3>SHARED 私有安全域</h3><p>业务服务商（开发者）在 Custody 注册了 DEDICATED 企业时，其为商户代建的企业共享该独立 TEE（私有安全域）。</p></div>
+          </div>
+          <p class="section-sub" style="margin:16px 0 0">模式 3 的 <code>belongToResourceKey</code> 由网关按授权记录 / 应用绑定自动注入，调用方不能自行指定 <code>envMode</code> / <code>hostEcode</code>（网关会剥离这两个字段）。</p>
+        </div>
+      </section>
+    </div>
+
     <div class="wrap" id="security">
       <section>
         <h2>安全与安心，从第一行代码开始</h2>
@@ -468,15 +343,6 @@ auth = client.<span class="f">get_authorization_url</span>(state: <span class="s
     </footer>
   </div>
 
-  <script>
-    const tabs = document.querySelectorAll('.tab');
-    const panels = document.querySelectorAll('.tab-panel');
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => t.classList.toggle('active', t === tab));
-        panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === tab.dataset.tab));
-      });
-    });
-  </script>
+  <script src="assets/app.js" defer></script>
 </body>
 </html>

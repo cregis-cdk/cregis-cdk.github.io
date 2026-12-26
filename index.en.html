@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cregis Custody Dev Kit · Official Developer Tools Organization</title>
+  <meta name="description" content="Cregis Custody Dev Kit — the official developer tools organization of Cregis Custody (bank-grade crypto custody), providing Java / Node.js / WebKit / Go / PHP / Rust / Python / Ruby SDKs. Automatic signing, callback verification and standard-scope permissions make custody integration simple and reassuring." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate" hreflang="zh-CN" href="index.html" />
+  <link rel="alternate" hreflang="en" href="index.en.html" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img class="logo" src="assets/logo-horizontal-white.svg" alt="Cregis CDK" /></a>
+      <nav>
+        <a href="#sdks">SDK</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#access-modes">Access Modes</a>
+        <a href="#security">Security</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/cregis-cdk" target="_blank" rel="noopener">GitHub</a>
+        <a href="index.html" class="lang-switch" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="eyebrow"><i></i> Cregis Custody Dev Kit · Official Developer Tools Organization</div>
+      <h1>Welcome to Cregis Custody Dev Kit, <span>making custody integration simple and reassuring</span></h1>
+      <p class="lead">
+        This is the home of the official SDKs for Cregis Custody (bank-grade crypto custody): Java, Node.js, WebKit, Go, PHP, Rust, Python and Ruby.
+        One signing spec, one error model and synchronised documentation. From requesting authorization to payouts and pooling, we want every step to be clear, controllable and auditable.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#quickstart">Quick Start</a>
+        <a class="btn" href="#sdks">Browse all SDKs</a>
+        <a class="btn" href="https://github.com/cregis-cdk" target="_blank" rel="noopener">View GitHub organization</a>
+      </div>
+      <div class="trust-strip">
+        <div><strong>Officially maintained</strong>Maintained by the Cregis Custody team, evolving together with the open platform gateway</div>
+        <div><strong>Automatic signing</strong>Basic / Resource signatures and replay-protection nonces handled by the SDK</div>
+        <div><strong>Callback verification</strong>Built-in HMAC-SHA256 verification to help protect your entry points</div>
+        <div><strong>Consistent across languages</strong>Eight languages with the same API conventions — switch languages without relearning the business</div>
+      </div>
+    </div>
+
+    <div class="wrap" id="sdks">
+      <section>
+        <h2>SDK overview</h2>
+        <p class="section-sub">Pick the SDK that matches your integration stack; all versions share the same signing spec and API contracts.</p>
+        <div class="sdk-grid">
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Java SDK</span><span class="tag">JDK 21</span></div>
+            <p>Server-side integration: OAuth, treasury units, address queries, payouts/pooling and callback verification.</p>
+            <pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.github.cregis-cdk&lt;/groupId&gt;
+  &lt;artifactId&gt;openplatform-sdk&lt;/artifactId&gt;
+  &lt;version&gt;2.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-cdk/openplatform-java" target="_blank" rel="noopener">Repo</a>
+              <a href="https://central.sonatype.com/artifact/io.github.cregis-cdk/openplatform-sdk" target="_blank" rel="noopener">Maven Central</a>
+              <a href="https://jitpack.io/#cregis-cdk/openplatform-java" target="_blank" rel="noopener">JitPack</a>
+            </div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Node.js SDK</span><span class="tag">Node ≥ 18</span></div>
+            <p>Server-side integration: native TypeScript types, automatic Basic / Resource signing and callback verification.</p>
+            <pre><code>npm install @cregis-cdk/openplatform-node</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-cdk/openplatform-node" target="_blank" rel="noopener">Repo</a>
+              <a href="https://www.npmjs.com/package/@cregis-cdk/openplatform-node" target="_blank" rel="noopener">npm</a>
+            </div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">WebKit SDK</span><span class="tag">Browser</span></div>
+            <p>Embed the OAuth authorization page inside third-party web apps and receive authorizationId via postMessage.</p>
+            <pre><code>npm install @cregis-cdk/openplatform-webkit</code></pre>
+            <div class="links">
+              <a href="https://github.com/cregis-cdk/openplatform-webkit" target="_blank" rel="noopener">Repo</a>
+              <a href="https://www.npmjs.com/package/@cregis-cdk/openplatform-webkit" target="_blank" rel="noopener">npm</a>
+            </div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Go SDK</span><span class="tag">Go ≥ 1.21</span></div>
+            <p>Stdlib-only implementation, context-first synchronous client.</p>
+            <pre><code>go get github.com/cregis-cdk/openplatform-go</code></pre>
+            <div class="links"><a href="https://github.com/cregis-cdk/openplatform-go" target="_blank" rel="noopener">Repo</a></div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">PHP SDK</span><span class="tag">PHP ≥ 8.1</span></div>
+            <p>Zero dependencies (ext-curl), Composer package.</p>
+            <pre><code>composer require cregis-cdk/openplatform-php</code></pre>
+            <div class="links"><a href="https://github.com/cregis-cdk/openplatform-php" target="_blank" rel="noopener">Repo</a></div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Rust SDK</span><span class="tag">Rust 2021</span></div>
+            <p>Synchronous client, crate openplatform-sdk.</p>
+            <pre><code>openplatform-sdk = "0.1.0"</code></pre>
+            <div class="links"><a href="https://github.com/cregis-cdk/openplatform-rust" target="_blank" rel="noopener">Repo</a></div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Python SDK</span><span class="tag">Python ≥ 3.9</span></div>
+            <p>Zero dependencies (stdlib urllib), pip package.</p>
+            <pre><code>pip install cregis-cdk-openplatform</code></pre>
+            <div class="links"><a href="https://github.com/cregis-cdk/openplatform-python" target="_blank" rel="noopener">Repo</a></div>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Ruby SDK</span><span class="tag">Ruby ≥ 2.6</span></div>
+            <p>Zero runtime dependencies, gem package.</p>
+            <pre><code>gem install cregis-cdk-openplatform</code></pre>
+            <div class="links"><a href="https://github.com/cregis-cdk/openplatform-ruby" target="_blank" rel="noopener">Repo</a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="quickstart">
+      <section>
+        <h2>Three steps to integrate with confidence</h2>
+        <p class="section-sub">The flow is the same in every language, and each step comes with an SDK and clear documentation.</p>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><h3>Create an app</h3><p>Create an app in the developer portal to get <code>appId</code> / <code>appSecret</code> (keep the secret on your server).</p></div>
+          <div class="step"><div class="num">2</div><h3>Get authorization</h3><p>Call <code>oauth/authorizeUrl</code> to generate the authorization URL; after the user approves, store the returned <code>authorizationId</code> on your backend.</p></div>
+          <div class="step"><div class="num">3</div><h3>Call business APIs</h3><p>Use <code>authorizationId</code> to query treasury units and addresses, initiate payouts and approvals; callbacks are verified by the SDK.</p></div>
+        </div>
+        <div class="tabs">
+          <div class="tab-bar" role="tablist">
+            <button class="tab active" data-tab="java" role="tab">Java</button>
+            <button class="tab" data-tab="node" role="tab">Node.js</button>
+            <button class="tab" data-tab="web" role="tab">WebKit</button>
+            <button class="tab" data-tab="go" role="tab">Go</button>
+            <button class="tab" data-tab="php" role="tab">PHP</button>
+            <button class="tab" data-tab="rust" role="tab">Rust</button>
+            <button class="tab" data-tab="python" role="tab">Python</button>
+            <button class="tab" data-tab="ruby" role="tab">Ruby</button>
+          </div>
+          <div class="tab-panel active" data-panel="java">
+<pre><code><span class="c">// Maven coordinate: io.github.cregis-cdk:openplatform-sdk:2.0.0</span>
+<span class="k">import</span> io.github.cregiscdk.openplatform.CregisClient;
+<span class="k">import</span> io.github.cregiscdk.openplatform.core.config.SdkConfig;
+
+SdkConfig config = SdkConfig.builder()
+    .appId(<span class="s">"your-app-id"</span>)
+    .appSecret(<span class="s">"your-app-secret"</span>)
+    .baseUrl(<span class="s">"https://custody-sit.cregis.ae/openplatform"</span>)
+    .build();
+
+CregisClient client = <span class="k">new</span> CregisClient(config);
+AuthorizationResponse auth = client.oauth().getAuthorizationUrl(
+    GetAuthorizationUrlRequest.builder().state(<span class="s">"random-state"</span>).build());</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="node">
+<pre><code><span class="k">import</span> { <span class="f">CregisSDK</span> } <span class="k">from</span> <span class="s">'@cregis-cdk/openplatform-node'</span>;
+
+<span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisSDK</span>({
+  baseUrl: <span class="s">'https://custody-sit.cregis.ae/openplatform'</span>,
+  appId: <span class="s">'your-app-id'</span>,
+  appSecret: <span class="s">'your-app-secret'</span>,
+});
+
+<span class="k">const</span> { authorizeUrl } = <span class="k">await</span> sdk.<span class="f">getAuthorizationUrl</span>({
+  state: <span class="s">'random-state-string'</span>,
+  callback: <span class="s">'https://your-app.com/oauth/callback'</span>,
+});</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="web">
+<pre><code><span class="k">import</span> { <span class="f">CregisWebSDK</span> } <span class="k">from</span> <span class="s">'@cregis-cdk/openplatform-webkit'</span>;
+
+<span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisWebSDK</span>({
+  appId: <span class="s">'your-app-id'</span>,
+  authUrl: <span class="s">'https://your-custody-host/openplatform/api/v1/oauth/authorize'</span>,
+  container: <span class="s">'#auth-container'</span>,
+  onAuthorizationComplete: ({ authorizationId }) =&gt; {
+    <span class="c">// send authorizationId to your backend and store it</span>
+  },
+});
+
+<span class="k">await</span> sdk.<span class="f">openAuthorization</span>(authorizeUrl);</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="go">
+<pre><code><span class="k">import</span> (
+    <span class="s">"context"</span>
+    openplatform <span class="s">"github.com/cregis-cdk/openplatform-go"</span>
+)
+
+client, err := openplatform.<span class="f">NewClient</span>(openplatform.Config{
+    BaseURL:   <span class="s">"https://custody-sit.cregis.ae/openplatform"</span>,
+    AppID:     <span class="s">"your-app-id"</span>,
+    AppSecret: <span class="s">"your-app-secret"</span>,
+})
+auth, err := client.<span class="f">GetAuthorizationURL</span>(context.Background(), openplatform.GetAuthorizationURLRequest{
+    State: <span class="s">"random-state"</span>,
+})</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="php">
+<pre><code><span class="k">use</span> CregisCdk\OpenPlatform\Config;
+<span class="k">use</span> CregisCdk\OpenPlatform\CregisSDK;
+
+$sdk = <span class="k">new</span> <span class="f">CregisSDK</span>(<span class="k">new</span> <span class="f">Config</span>(
+    baseUrl: <span class="s">'https://custody-sit.cregis.ae/openplatform'</span>,
+    appId: <span class="s">'your-app-id'</span>,
+    appSecret: <span class="s">'your-app-secret'</span>,
+));
+
+$auth = $sdk-&gt;<span class="f">getAuthorizationUrl</span>([<span class="s">'state'</span> =&gt; <span class="s">'random-state'</span>]);</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="rust">
+<pre><code><span class="k">use</span> openplatform_sdk::{CregisClient, GetAuthorizationUrlRequest, SdkConfig};
+
+<span class="k">let</span> config = SdkConfig::builder()
+    .base_url(<span class="s">"https://custody-sit.cregis.ae/openplatform"</span>)
+    .app_id(<span class="s">"your-app-id"</span>)
+    .app_secret(<span class="s">"your-app-secret"</span>)
+    .build()?;
+<span class="k">let</span> client = CregisClient::<span class="f">new</span>(config)?;
+<span class="k">let</span> auth = client.<span class="f">get_authorization_url</span>(&amp;GetAuthorizationUrlRequest {
+    state: <span class="k">Some</span>(<span class="s">"random-state"</span>.into()),
+    ..<span class="k">Default</span>::default()
+})?;</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="python">
+<pre><code><span class="k">from</span> cregis_cdk_openplatform <span class="k">import</span> CregisSDK
+
+sdk = CregisSDK(
+    base_url=<span class="s">"https://custody-sit.cregis.ae/openplatform"</span>,
+    app_id=<span class="s">"your-app-id"</span>,
+    app_secret=<span class="s">"your-app-secret"</span>,
+)
+auth = sdk.get_authorization_url({<span class="s">"state"</span>: <span class="s">"random-state"</span>})</code></pre>
+          </div>
+          <div class="tab-panel" data-panel="ruby">
+<pre><code><span class="k">require</span> <span class="s">'cregis_cdk_openplatform'</span>
+
+client = CregisCdk::OpenPlatform::Client.<span class="f">new</span>(
+  base_url: <span class="s">'https://custody-sit.cregis.ae/openplatform'</span>,
+  app_id: <span class="s">'your-app-id'</span>,
+  app_secret: <span class="s">'your-app-secret'</span>
+)
+auth = client.<span class="f">get_authorization_url</span>(state: <span class="s">'random-state'</span>)</code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="access-modes">
+      <section>
+        <h2>Three access modes and vault environment</h2>
+        <p class="section-sub">Choose your access mode first, then decide which enterprise identity authorizes the app. The vault runtime environment (TEE) depends on how the enterprise is created and who authorizes it.</p>
+        <div class="caps">
+          <div class="cap"><h3>Mode 1 · Target enterprise authorizes your app</h3><p>The developer has no Custody enterprise identity; the target enterprise approves the authorization page, and the developer uses <code>authorizationId</code> to create treasury units, initiate payouts and more on its behalf. The vault environment is decided by the <strong>target enterprise</strong>.</p></div>
+          <div class="cap"><h3>Mode 2 · Your own enterprise creates treasury units</h3><p>The developer holds a Custody enterprise identity and authorizes its own app, then creates treasury units for target customers. The vault environment is decided by the <strong>developer enterprise</strong> (DEDICATED enterprises use their own TEE).</p></div>
+          <div class="cap"><h3>Mode 3 · Onboard customer enterprises</h3><p>After the host enterprise (your own) authorizes the app, call <code>merchant/register</code> to create the customer enterprise, vault and project. Hosted enterprises are <code>SHARED</code> TEE and their sharing scope follows the <strong>host enterprise authorization</strong>.</p></div>
+        </div>
+        <div class="security">
+          <div class="sec-grid">
+            <div class="sec"><h3>DEDICATED dedicated TEE</h3><p>Enterprises created directly on the Custody platform are DEDICATED and own a dedicated TEE environment.</p></div>
+            <div class="sec"><h3>SHARED public security domain</h3><p>Enterprises created via third-party APIs (<code>merchant/register</code>) are SHARED TEE; when no dedicated DEDICATED enterprise provides a TEE environment, they share the platform's public TEE security environment.</p></div>
+            <div class="sec"><h3>SHARED private security domain</h3><p>When the service provider (developer) has registered a DEDICATED enterprise in Custody, the enterprises it hosts for merchants share that dedicated TEE (private security domain).</p></div>
+          </div>
+          <p class="section-sub" style="margin:16px 0 0">For mode 3, <code>belongToResourceKey</code> is injected by the gateway from the authorization record / app binding; callers cannot set <code>envMode</code> / <code>hostEcode</code> (the gateway strips both fields).</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="security">
+      <section>
+        <h2>Security and peace of mind from the first line of code</h2>
+        <p class="section-sub">Custody workloads demand stronger security. We pre-package the common pitfalls and document the key points, so you can worry less.</p>
+        <div class="security">
+          <div class="sec-grid">
+            <div class="sec"><h3>Automatic signing &amp; replay protection</h3><p>Basic / Resource signatures are computed by the SDK, with recursive key sorting identical to the gateway; timestamps plus random nonces prevent replay.</p></div>
+            <div class="sec"><h3>Least-privilege scopes</h3><p>Standard scopes are chosen on the authorization page and verified per route by the gateway (40310 means insufficient scope) — nothing extra, no overreach.</p></div>
+            <div class="sec"><h3>Callback verification</h3><p>Callback events are signed with HMAC-SHA256 and checked against a timestamp window; the SDK provides ready-to-use verification helpers to block forgery and tampering.</p></div>
+            <div class="sec"><h3>Secrets stay server-side</h3><p>Keep <code>appSecret</code> on your server only; SDK logs and errors omit sensitive fields by default, and the browser-side WebKit authorization page never touches secrets.</p></div>
+            <div class="sec"><h3>Environment isolation</h3><p>The SIT sandbox, Keyfort sandbox and Keyfort production are isolated. Integrate in SIT first, validate in the Keyfort sandbox, then go live with confidence.</p></div>
+            <div class="sec"><h3>Traceable errors</h3><p>The unified error model preserves gateway business codes and <code>traceId</code>, so you can locate issues quickly and communicate efficiently.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="capabilities">
+      <section>
+        <h2>Covered capabilities</h2>
+        <p class="section-sub">All language SDKs align on the same gateway contract: consistent signatures, error codes and pagination model.</p>
+        <div class="caps">
+          <div class="cap"><h3>OAuth authorization</h3><p>Get authorization URLs and authorization records; the authorization page / WebKit returns authorizationId.</p></div>
+          <div class="cap"><h3>Treasury units</h3><p>Create and list treasury units, accounts and addresses, on-chain balances.</p></div>
+          <div class="cap"><h3>Fund operations</h3><p>Payouts, pooling, approval submission and task queries.</p></div>
+          <div class="cap"><h3>Merchants &amp; enterprise users</h3><p>Register enterprises, add users, init/update the Board — host customer enterprises on the shared TEE of the host enterprise's DEDICATED environment (private security domain).</p></div>
+          <div class="cap"><h3>Callback verification</h3><p>HMAC-SHA256 callback signature verification to prevent tampering.</p></div>
+          <div class="cap"><h3>Consistent signatures</h3><p>Recursive key sorting for nested objects and arrays, identical to gateway validation.</p></div>
+          <div class="cap"><h3>Unified error model</h3><p>Preserves gateway business codes and traceId, with unified paginated response types.</p></div>
+          <div class="cap"><h3>Multiple languages</h3><p>Java, Node.js, WebKit, Go, PHP, Rust, Python and Ruby — official implementations for both server and browser.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap" id="env">
+      <section>
+        <h2>Environment endpoints</h2>
+        <p class="section-sub">Integrate in the SIT sandbox first, then validate in the Keyfort sandbox, then switch to Keyfort production; <code>baseUrl</code> must not end with a slash.</p>
+        <table class="env">
+          <thead><tr><th>Environment</th><th>baseUrl</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>SIT sandbox</td><td><code>https://custody-sit.cregis.ae/openplatform</code></td><td>First choice for daily development and integration; no real assets</td></tr>
+            <tr><td>Keyfort sandbox</td><td><code>https://custody.cregis.ae/openplatform</code></td><td>Pre-release / acceptance validation environment</td></tr>
+            <tr><td>Keyfort production</td><td><code>https://keyfort.cregis.com/openplatform</code></td><td>Production environment — finish security configuration and IP allowlisting first</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="wrap" id="faq">
+      <section>
+        <h2>FAQ</h2>
+        <p class="section-sub">Questions developers often ask — we hope these save you a few detours.</p>
+        <details class="faq"><summary>Which SDK should I use?</summary><p>Pick the server-side SDK that matches your existing stack: Java / Node.js / Go / PHP / Rust / Python / Ruby. If you need to embed the authorization page in a web page, also use the WebKit SDK. All SDKs share the same API and signing behavior.</p></details>
+        <details class="faq"><summary>What is authorizationId?</summary><p>After the user approves on the authorization page, Custody calls the gateway's internal <code>/api/thirdparty/oauth/verify</code> to write an authorization record and create its ID; the authorization page / WebKit SDK returns it as <code>authorizationId</code> (the internal oauth/verify payload originally named it authorizeId, and all SDKs have been unified to <code>authorizationId</code>). Every subsequent business call uses this <code>authorizationId</code>. Authorization records are created by Custody and its backend flows — developers neither need nor are able to call <code>oauth/verify</code> themselves.</p></details>
+        <details class="faq"><summary>How do I handle a 40310 response?</summary><p>It means the authorization record's permissions do not cover the scope required by this endpoint (for example payouts need <code>payout:create</code>). Guide the user to select the required scopes on the authorization page or re-authorize — do not try to bypass the check.</p></details>
+        <details class="faq"><summary>How do I host a customer enterprise vault in a dedicated TEE environment?</summary><p>Pass the customer enterprise's <code>authorizationId</code> to <code>registerMerchant</code>: the SDK then uses Resource signing with <code>basic.authorizationId</code>, and the gateway resolves <code>belongToResourceKey</code> from it. Enterprises created via <code>merchant/register</code> are <code>SHARED</code> TEE: when the host enterprise is a DEDICATED enterprise, the hosted enterprise shares that dedicated TEE (private security domain); otherwise it shares the platform's public TEE security environment. You cannot and do not need to pass environment fields yourself (<code>envMode</code> / <code>hostEcode</code> are stripped by the gateway).</p></details>
+        <details class="faq"><summary>How do I verify callbacks safely?</summary><p>Each SDK provides a callback verification helper (e.g. <code>onCallback</code> in Node and Java, <code>CallbackService</code> in PHP); use it directly and keep the raw request body unchanged. Never verify only on the client side or front end.</p></details>
+        <details class="faq"><summary>Where can I get help?</summary><p>Open an issue in the relevant SDK repository with the endpoint, timestamp and <code>traceId</code>, or check the error-handling chapter in the README. We are happy to debug it together with you.</p></details>
+      </section>
+    </div>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© Cregis · cregis-cdk · Cregis Custody Dev Kit</span>
+      <div class="links">
+        <a href="https://github.com/cregis-cdk" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://central.sonatype.com/artifact/io.github.cregis-cdk/openplatform-sdk" target="_blank" rel="noopener">Maven Central</a>
+        <a href="https://www.npmjs.com/org/cregis-cdk" target="_blank" rel="noopener">npm</a>
+        <a href="https://jitpack.io/#cregis-cdk/openplatform-java" target="_blank" rel="noopener">JitPack</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
