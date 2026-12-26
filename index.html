@@ -58,7 +58,7 @@
             <pre><code>&lt;dependency&gt;
   &lt;groupId&gt;io.github.cregis-cdk&lt;/groupId&gt;
   &lt;artifactId&gt;openplatform-sdk&lt;/artifactId&gt;
-  &lt;version&gt;2.0.0&lt;/version&gt;
+  &lt;version&gt;2.0.2&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
             <div class="links">
               <a href="https://github.com/cregis-cdk/openplatform-java" target="_blank" rel="noopener">仓库</a>
@@ -194,8 +194,8 @@
             <button class="tab" data-tab="ruby" role="tab">Ruby</button>
           </div>
           <div class="tab-panel active" data-panel="java">
-<pre><code><span class="c">// mvn 坐标：io.github.cregis-cdk:openplatform-sdk:2.0.0</span>
-<span class="k">import</span> io.github.cregiscdk.openplatform.CregisClient;
+<pre><code><span class="c">// mvn 坐标：io.github.cregis-cdk:openplatform-sdk:2.0.2</span>
+<span class="k">import</span> io.github.cregiscdk.openplatform.CregisCdkClient;
 <span class="k">import</span> io.github.cregiscdk.openplatform.core.config.SdkConfig;
 
 SdkConfig config = SdkConfig.builder()
@@ -204,14 +204,14 @@ SdkConfig config = SdkConfig.builder()
     .baseUrl(<span class="s">"https://custody-sit.cregis.ae/openplatform"</span>)
     .build();
 
-CregisClient client = <span class="k">new</span> CregisClient(config);
+CregisCdkClient client = <span class="k">new</span> CregisCdkClient(config);
 AuthorizationResponse auth = client.oauth().getAuthorizationUrl(
     GetAuthorizationUrlRequest.builder().state(<span class="s">"random-state"</span>).build());</code></pre>
           </div>
           <div class="tab-panel" data-panel="node">
-<pre><code><span class="k">import</span> { <span class="f">CregisSDK</span> } <span class="k">from</span> <span class="s">'@cregis-cdk/openplatform-node'</span>;
+<pre><code><span class="k">import</span> { <span class="f">CregisCdkClient</span> } <span class="k">from</span> <span class="s">'@cregis-cdk/openplatform-node'</span>;
 
-<span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisSDK</span>({
+<span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisCdkClient</span>({
   baseUrl: <span class="s">'https://custody-sit.cregis.ae/openplatform'</span>,
   appId: <span class="s">'your-app-id'</span>,
   appSecret: <span class="s">'your-app-secret'</span>,
@@ -223,9 +223,9 @@ AuthorizationResponse auth = client.oauth().getAuthorizationUrl(
 });</code></pre>
           </div>
           <div class="tab-panel" data-panel="web">
-<pre><code><span class="k">import</span> { <span class="f">CregisWebSDK</span> } <span class="k">from</span> <span class="s">'@cregis-cdk/openplatform-webkit'</span>;
+<pre><code><span class="k">import</span> { <span class="f">CregisCdkWebKit</span> } <span class="k">from</span> <span class="s">'@cregis-cdk/openplatform-webkit'</span>;
 
-<span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisWebSDK</span>({
+<span class="k">const</span> sdk = <span class="k">new</span> <span class="f">CregisCdkWebKit</span>({
   appId: <span class="s">'your-app-id'</span>,
   authUrl: <span class="s">'https://your-custody-host/openplatform/api/v1/oauth/authorize'</span>,
   container: <span class="s">'#auth-container'</span>,
@@ -253,9 +253,9 @@ auth, err := client.<span class="f">GetAuthorizationURL</span>(context.Backgroun
           </div>
           <div class="tab-panel" data-panel="php">
 <pre><code><span class="k">use</span> CregisCdk\OpenPlatform\Config;
-<span class="k">use</span> CregisCdk\OpenPlatform\CregisSDK;
+<span class="k">use</span> CregisCdk\OpenPlatform\CregisCdkClient;
 
-$sdk = <span class="k">new</span> <span class="f">CregisSDK</span>(<span class="k">new</span> <span class="f">Config</span>(
+$sdk = <span class="k">new</span> <span class="f">CregisCdkClient</span>(<span class="k">new</span> <span class="f">Config</span>(
     baseUrl: <span class="s">'https://custody-sit.cregis.ae/openplatform'</span>,
     appId: <span class="s">'your-app-id'</span>,
     appSecret: <span class="s">'your-app-secret'</span>,
@@ -264,23 +264,23 @@ $sdk = <span class="k">new</span> <span class="f">CregisSDK</span>(<span class="
 $auth = $sdk-&gt;<span class="f">getAuthorizationUrl</span>([<span class="s">'state'</span> =&gt; <span class="s">'random-state'</span>]);</code></pre>
           </div>
           <div class="tab-panel" data-panel="rust">
-<pre><code><span class="k">use</span> openplatform_sdk::{CregisClient, GetAuthorizationUrlRequest, SdkConfig};
+<pre><code><span class="k">use</span> openplatform_sdk::{CregisCdkClient, GetAuthorizationUrlRequest, SdkConfig};
 
 <span class="k">let</span> config = SdkConfig::builder()
     .base_url(<span class="s">"https://custody-sit.cregis.ae/openplatform"</span>)
     .app_id(<span class="s">"your-app-id"</span>)
     .app_secret(<span class="s">"your-app-secret"</span>)
     .build()?;
-<span class="k">let</span> client = CregisClient::<span class="f">new</span>(config)?;
+<span class="k">let</span> client = CregisCdkClient::<span class="f">new</span>(config)?;
 <span class="k">let</span> auth = client.<span class="f">get_authorization_url</span>(&amp;GetAuthorizationUrlRequest {
     state: <span class="k">Some</span>(<span class="s">"random-state"</span>.into()),
     ..<span class="k">Default</span>::default()
 })?;</code></pre>
           </div>
           <div class="tab-panel" data-panel="python">
-<pre><code><span class="k">from</span> cregis_cdk_openplatform <span class="k">import</span> CregisSDK
+<pre><code><span class="k">from</span> cregis_cdk_openplatform <span class="k">import</span> CregisCdkClient
 
-sdk = CregisSDK(
+sdk = CregisCdkClient(
     base_url=<span class="s">"https://custody-sit.cregis.ae/openplatform"</span>,
     app_id=<span class="s">"your-app-id"</span>,
     app_secret=<span class="s">"your-app-secret"</span>,
@@ -290,7 +290,7 @@ auth = sdk.get_authorization_url({<span class="s">"state"</span>: <span class="s
           <div class="tab-panel" data-panel="ruby">
 <pre><code><span class="k">require</span> <span class="s">'cregis_cdk_openplatform'</span>
 
-client = CregisCdk::OpenPlatform::Client.<span class="f">new</span>(
+client = CregisCdk::OpenPlatform::CregisCdkClient.<span class="f">new</span>(
   base_url: <span class="s">'https://custody-sit.cregis.ae/openplatform'</span>,
   app_id: <span class="s">'your-app-id'</span>,
   app_secret: <span class="s">'your-app-secret'</span>
