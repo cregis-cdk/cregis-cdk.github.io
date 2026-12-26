@@ -250,20 +250,21 @@ auth = client.<span class="f">get_authorization_url</span>(state: <span class="s
     <div class="wrap" id="access-modes">
       <section>
         <h2>Three access modes and vault environment</h2>
-        <p class="section-sub">Choose your access mode first, then decide which enterprise identity authorizes the app. The vault runtime environment (TEE) depends on how the enterprise is created and who authorizes it.</p>
-        <div class="caps">
-          <div class="cap"><h3>Mode 1 · Target enterprise authorizes your app</h3><p>The developer has no Custody enterprise identity; the target enterprise approves the authorization page, and the developer uses <code>authorizationId</code> to create treasury units, initiate payouts and more on its behalf. The vault environment is decided by the <strong>target enterprise</strong>.</p></div>
-          <div class="cap"><h3>Mode 2 · Your own enterprise creates treasury units</h3><p>The developer holds a Custody enterprise identity and authorizes its own app, then creates treasury units for target customers. The vault environment is decided by the <strong>developer enterprise</strong> (DEDICATED enterprises use their own TEE).</p></div>
-          <div class="cap"><h3>Mode 3 · Onboard customer enterprises</h3><p>After the host enterprise (your own) authorizes the app, call <code>merchant/register</code> to create the customer enterprise, vault and project. Hosted enterprises are <code>SHARED</code> TEE and their sharing scope follows the <strong>host enterprise authorization</strong>.</p></div>
+        <p class="section-sub">Choose your access mode first, then decide which enterprise identity authorizes the app; the vault runtime environment (TEE) depends on how the enterprise is created and who authorizes it.</p>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><h3>Target enterprise authorizes your app</h3><p>The target enterprise approves the authorization page; the developer uses <code>authorizationId</code> to create treasury units, initiate payouts and more on its behalf. The vault environment is decided by the target enterprise.</p></div>
+          <div class="step"><div class="num">2</div><h3>Your own enterprise creates treasury units for customers</h3><p>Your enterprise authorizes its own app, then creates treasury units for target customers. The vault environment is decided by the developer enterprise.</p></div>
+          <div class="step"><div class="num">3</div><h3>Your own enterprise onboards customer enterprises</h3><p>The host enterprise authorizes first, then calls <code>merchant/register</code> to create the customer enterprise, vault and project. The vault environment is determined automatically by the host enterprise authorization.</p></div>
         </div>
-        <div class="security">
-          <div class="sec-grid">
-            <div class="sec"><h3>DEDICATED dedicated TEE</h3><p>Enterprises created directly on the Custody platform are DEDICATED and own a dedicated TEE environment.</p></div>
-            <div class="sec"><h3>SHARED public security domain</h3><p>Enterprises created via third-party APIs (<code>merchant/register</code>) are SHARED TEE; when no dedicated DEDICATED enterprise provides a TEE environment, they share the platform's public TEE security environment.</p></div>
-            <div class="sec"><h3>SHARED private security domain</h3><p>When the service provider (developer) has registered a DEDICATED enterprise in Custody, the enterprises it hosts for merchants share that dedicated TEE (private security domain).</p></div>
-          </div>
-          <p class="section-sub" style="margin:16px 0 0">For mode 3, <code>belongToResourceKey</code> is injected by the gateway from the authorization record / app binding; callers cannot set <code>envMode</code> / <code>hostEcode</code> (the gateway strips both fields).</p>
-        </div>
+        <h2>Vault runtime environment (TEE)</h2>
+        <table class="env">
+          <thead><tr><th>Environment</th><th>Created via</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>DEDICATED dedicated TEE</td><td>Custody platform</td><td>The enterprise owns a dedicated TEE environment</td></tr>
+            <tr><td>SHARED · public security domain</td><td>Third-party API <code>merchant/register</code></td><td>When no dedicated DEDICATED enterprise provides a TEE, enterprises share the platform's public TEE security environment</td></tr>
+            <tr><td>SHARED · private security domain</td><td>Third-party API <code>merchant/register</code></td><td>When the service provider (developer) has registered a DEDICATED enterprise, hosted enterprises share that dedicated TEE</td></tr>
+          </tbody>
+        </table>
       </section>
     </div>
 
@@ -323,7 +324,7 @@ auth = client.<span class="f">get_authorization_url</span>(state: <span class="s
         <details class="faq"><summary>Which SDK should I use?</summary><p>Pick the server-side SDK that matches your existing stack: Java / Node.js / Go / PHP / Rust / Python / Ruby. If you need to embed the authorization page in a web page, also use the WebKit SDK. All SDKs share the same API and signing behavior.</p></details>
         <details class="faq"><summary>What is authorizationId?</summary><p>After the user approves on the authorization page, Custody calls the gateway's internal <code>/api/thirdparty/oauth/verify</code> to write an authorization record and create its ID; the authorization page / WebKit SDK returns it as <code>authorizationId</code> (the internal oauth/verify payload originally named it authorizeId, and all SDKs have been unified to <code>authorizationId</code>). Every subsequent business call uses this <code>authorizationId</code>. Authorization records are created by Custody and its backend flows — developers neither need nor are able to call <code>oauth/verify</code> themselves.</p></details>
         <details class="faq"><summary>How do I handle a 40310 response?</summary><p>It means the authorization record's permissions do not cover the scope required by this endpoint (for example payouts need <code>payout:create</code>). Guide the user to select the required scopes on the authorization page or re-authorize — do not try to bypass the check.</p></details>
-        <details class="faq"><summary>How do I host a customer enterprise vault in a dedicated TEE environment?</summary><p>Pass the customer enterprise's <code>authorizationId</code> to <code>registerMerchant</code>: the SDK then uses Resource signing with <code>basic.authorizationId</code>, and the gateway resolves <code>belongToResourceKey</code> from it. Enterprises created via <code>merchant/register</code> are <code>SHARED</code> TEE: when the host enterprise is a DEDICATED enterprise, the hosted enterprise shares that dedicated TEE (private security domain); otherwise it shares the platform's public TEE security environment. You cannot and do not need to pass environment fields yourself (<code>envMode</code> / <code>hostEcode</code> are stripped by the gateway).</p></details>
+        <details class="faq"><summary>How do I host a customer enterprise vault in a dedicated TEE environment?</summary><p>Pass the host enterprise's <code>authorizationId</code> to <code>registerMerchant</code>: the SDK then uses Resource signing with <code>basic.authorizationId</code>. Enterprises created via <code>merchant/register</code> are <code>SHARED</code> TEE: when the host enterprise is a DEDICATED enterprise, hosted enterprises share that dedicated TEE (private security domain); otherwise they share the platform's public TEE security environment. No environment parameters need to be passed.</p></details>
         <details class="faq"><summary>How do I verify callbacks safely?</summary><p>Each SDK provides a callback verification helper (e.g. <code>onCallback</code> in Node and Java, <code>CallbackService</code> in PHP); use it directly and keep the raw request body unchanged. Never verify only on the client side or front end.</p></details>
         <details class="faq"><summary>Where can I get help?</summary><p>Open an issue in the relevant SDK repository with the endpoint, timestamp and <code>traceId</code>, or check the error-handling chapter in the README. We are happy to debug it together with you.</p></details>
       </section>
