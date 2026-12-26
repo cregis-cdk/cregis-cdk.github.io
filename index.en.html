@@ -122,37 +122,43 @@
       <section>
         <h2>Integration guide for three business scenarios</h2>
         <p class="section-sub">Pick the scenario that matches your enterprise identity and customer relationship in Custody; all three share the same SDKs, signing spec and callback verification.</p>
-        <div class="scenario-grid">
-          <div class="scenario">
-            <h3>Scenario 一 · Target enterprise authorizes your app</h3>
-            <p>When the target enterprise already has a Custody enterprise identity and authorizes your app to act on its behalf.</p>
-            <ol>
+        <div class="scenario-list">
+          <article class="scenario-row">
+            <div class="scenario-meta">
+              <h3>Scenario 一 · Target enterprise authorizes your app</h3>
+              <p>When the target enterprise already has a Custody enterprise identity and authorizes your app to act on its behalf.</p>
+            </div>
+            <ol class="scenario-steps">
               <li>Create an app and keep <code>appId</code> / <code>appSecret</code> on your server.</li>
               <li>Call <code>oauth/authorizeUrl</code> to get the authorization URL; the target enterprise approves on the authorization page.</li>
               <li>Store the returned <code>authorizationId</code> and use it to call treasury unit, address and payout APIs.</li>
               <li>The vault environment is decided by the target enterprise; verify callbacks with the SDK built-in HMAC-SHA256 helper.</li>
             </ol>
-          </div>
-          <div class="scenario">
-            <h3>Scenario 二 · Your own enterprise creates treasury units for customers</h3>
-            <p>When your enterprise has a Custody account and provides vault capabilities to customers who do not need a Custody enterprise identity.</p>
-            <ol>
+          </article>
+          <article class="scenario-row">
+            <div class="scenario-meta">
+              <h3>Scenario 二 · Your own enterprise creates treasury units for customers</h3>
+              <p>When your enterprise has a Custody account and provides vault capabilities to customers who do not need a Custody enterprise identity.</p>
+            </div>
+            <ol class="scenario-steps">
               <li>Your enterprise creates an app and keeps <code>appId</code> / <code>appSecret</code>.</li>
               <li>Call <code>oauth/authorizeUrl</code>; your enterprise authorizes its own app and stores the returned <code>authorizationId</code>.</li>
               <li>Use <code>authorizationId</code> with <code>treasury/create</code> (or <code>treasury/create-custom</code>) to create treasury units and addresses for target customers.</li>
               <li>The vault environment is decided by your enterprise; payouts, pooling, approvals and callback verification follow the standard flow.</li>
             </ol>
-          </div>
-          <div class="scenario">
-            <h3>Scenario 三 · Your own enterprise onboards customer enterprises</h3>
-            <p>When your enterprise has a Custody account and the platform should create the customer enterprise, vault and project on its behalf.</p>
-            <ol>
+          </article>
+          <article class="scenario-row">
+            <div class="scenario-meta">
+              <h3>Scenario 三 · Your own enterprise onboards customer enterprises</h3>
+              <p>When your enterprise has a Custody account and the platform should create the customer enterprise, vault and project on its behalf.</p>
+            </div>
+            <ol class="scenario-steps">
               <li>The host enterprise (your own) creates an app and completes authorization to obtain an <code>authorizationId</code>.</li>
               <li>Call <code>merchant/register</code> with the host enterprise <code>authorizationId</code> to create the customer enterprise and vault; the call returns <code>ecode</code> / <code>authorizedId</code>.</li>
               <li>Use the returned <code>authorizedId</code> to create treasury units and addresses for the customer enterprise and call business APIs.</li>
               <li>The vault environment is determined automatically by the host enterprise authorization — no environment parameters are needed; callback verification follows the standard flow.</li>
             </ol>
-          </div>
+          </article>
         </div>
       </section>
     </div>
