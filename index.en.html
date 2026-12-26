@@ -16,8 +16,7 @@
       <a class="brand" href="#top"><img class="logo" src="assets/logo-horizontal-white.svg" alt="Cregis CDK" /></a>
       <nav>
         <a href="#sdks">SDK</a>
-        <a href="#quickstart">Quick Start</a>
-        <a href="#access-modes">Access Modes</a>
+        <a href="#quickstart">Scenarios</a>
         <a href="#security">Security</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#faq">FAQ</a>
@@ -121,13 +120,51 @@
 
     <div class="wrap" id="quickstart">
       <section>
-        <h2>Three steps to integrate with confidence</h2>
-        <p class="section-sub">The flow is the same in every language, and each step comes with an SDK and clear documentation.</p>
-        <div class="steps">
-          <div class="step"><div class="num">1</div><h3>Create an app</h3><p>Create an app in the developer portal to get <code>appId</code> / <code>appSecret</code> (keep the secret on your server).</p></div>
-          <div class="step"><div class="num">2</div><h3>Get authorization</h3><p>Call <code>oauth/authorizeUrl</code> to generate the authorization URL; after the user approves, store the returned <code>authorizationId</code> on your backend.</p></div>
-          <div class="step"><div class="num">3</div><h3>Call business APIs</h3><p>Use <code>authorizationId</code> to query treasury units and addresses, initiate payouts and approvals; callbacks are verified by the SDK.</p></div>
+        <h2>Integration guide for three business scenarios</h2>
+        <p class="section-sub">Pick the scenario that matches your enterprise identity and customer relationship in Custody; all three share the same SDKs, signing spec and callback verification.</p>
+        <div class="sdk-grid">
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Scenario 一 · Target enterprise authorizes your app</span></div>
+            <p>When the target enterprise already has a Custody enterprise identity and authorizes your app to act on its behalf.</p>
+            <ol>
+              <li>Create an app and keep <code>appId</code> / <code>appSecret</code> on your server.</li>
+              <li>Call <code>oauth/authorizeUrl</code> to get the authorization URL; the target enterprise approves on the authorization page.</li>
+              <li>Store the returned <code>authorizationId</code> and use it to call treasury unit, address and payout APIs.</li>
+              <li>The vault environment is decided by the target enterprise; verify callbacks with the SDK built-in HMAC-SHA256 helper.</li>
+            </ol>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Scenario 二 · Your own enterprise creates treasury units for customers</span></div>
+            <p>When your enterprise has a Custody account and provides vault capabilities to customers who do not need a Custody enterprise identity.</p>
+            <ol>
+              <li>Your enterprise creates an app and keeps <code>appId</code> / <code>appSecret</code>.</li>
+              <li>Call <code>oauth/authorizeUrl</code>; your enterprise authorizes its own app and stores the returned <code>authorizationId</code>.</li>
+              <li>Use <code>authorizationId</code> with <code>treasury/create</code> (or <code>treasury/create-custom</code>) to create treasury units and addresses for target customers.</li>
+              <li>The vault environment is decided by your enterprise; payouts, pooling, approvals and callback verification follow the standard flow.</li>
+            </ol>
+          </div>
+          <div class="sdk">
+            <div class="sdk-head"><span class="sdk-title">Scenario 三 · Your own enterprise onboards customer enterprises</span></div>
+            <p>When your enterprise has a Custody account and the platform should create the customer enterprise, vault and project on its behalf.</p>
+            <ol>
+              <li>The host enterprise (your own) creates an app and completes authorization to obtain an <code>authorizationId</code>.</li>
+              <li>Call <code>merchant/register</code> with the host enterprise <code>authorizationId</code> to create the customer enterprise and vault; the call returns <code>ecode</code> / <code>authorizedId</code>.</li>
+              <li>Use the returned <code>authorizedId</code> to create treasury units and addresses for the customer enterprise and call business APIs.</li>
+              <li>The vault environment is determined automatically by the host enterprise authorization — no environment parameters are needed; callback verification follows the standard flow.</li>
+            </ol>
+          </div>
         </div>
+        <h2>Vault runtime environment (TEE)</h2>
+        <table class="env">
+          <thead><tr><th>Environment</th><th>Created via</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>DEDICATED dedicated TEE</td><td>Custody platform</td><td>The enterprise owns a dedicated TEE environment</td></tr>
+            <tr><td>SHARED · public security domain</td><td>Third-party API <code>merchant/register</code></td><td>When no dedicated DEDICATED enterprise provides a TEE, enterprises share the platform public TEE security environment</td></tr>
+            <tr><td>SHARED · private security domain</td><td>Third-party API <code>merchant/register</code></td><td>When the service provider (developer) has registered a DEDICATED enterprise, the enterprises it hosts for merchants share that dedicated TEE</td></tr>
+          </tbody>
+        </table>
+        <h2>Quick-start code samples</h2>
+        <p class="section-sub">Authorization and call samples for every SDK language; see each SDK repository README for the full API reference.</p>
         <div class="tabs">
           <div class="tab-bar" role="tablist">
             <button class="tab active" data-tab="java" role="tab">Java</button>
@@ -244,27 +281,6 @@ client = CregisCdk::OpenPlatform::Client.<span class="f">new</span>(
 auth = client.<span class="f">get_authorization_url</span>(state: <span class="s">'random-state'</span>)</code></pre>
           </div>
         </div>
-      </section>
-    </div>
-
-    <div class="wrap" id="access-modes">
-      <section>
-        <h2>Three access modes and vault environment</h2>
-        <p class="section-sub">Choose your access mode first, then decide which enterprise identity authorizes the app; the vault runtime environment (TEE) depends on how the enterprise is created and who authorizes it.</p>
-        <div class="steps">
-          <div class="step"><div class="num">1</div><h3>Target enterprise authorizes your app</h3><p>The target enterprise approves the authorization page; the developer uses <code>authorizationId</code> to create treasury units, initiate payouts and more on its behalf. The vault environment is decided by the target enterprise.</p></div>
-          <div class="step"><div class="num">2</div><h3>Your own enterprise creates treasury units for customers</h3><p>Your enterprise authorizes its own app, then creates treasury units for target customers. The vault environment is decided by the developer enterprise.</p></div>
-          <div class="step"><div class="num">3</div><h3>Your own enterprise onboards customer enterprises</h3><p>The host enterprise authorizes first, then calls <code>merchant/register</code> to create the customer enterprise, vault and project. The vault environment is determined automatically by the host enterprise authorization.</p></div>
-        </div>
-        <h2>Vault runtime environment (TEE)</h2>
-        <table class="env">
-          <thead><tr><th>Environment</th><th>Created via</th><th>Notes</th></tr></thead>
-          <tbody>
-            <tr><td>DEDICATED dedicated TEE</td><td>Custody platform</td><td>The enterprise owns a dedicated TEE environment</td></tr>
-            <tr><td>SHARED · public security domain</td><td>Third-party API <code>merchant/register</code></td><td>When no dedicated DEDICATED enterprise provides a TEE, enterprises share the platform's public TEE security environment</td></tr>
-            <tr><td>SHARED · private security domain</td><td>Third-party API <code>merchant/register</code></td><td>When the service provider (developer) has registered a DEDICATED enterprise, hosted enterprises share that dedicated TEE</td></tr>
-          </tbody>
-        </table>
       </section>
     </div>
 

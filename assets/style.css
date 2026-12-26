@@ -155,3 +155,7 @@
   white-space: nowrap;
 }
 .lang-switch:hover { text-decoration: none; border-color: #3a4a70; color: var(--fg); }
+
+/* integration scenario cards */
+.sdk ol { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .9rem; }
+.sdk ol li { margin: 4px 0; }
